@@ -1,0 +1,3566 @@
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <title>Selecionador de Municípios | Quadrify | MS | BOLSONARO | Modelo com grana</title>
+
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+      <style>
+        :root {
+          --bg0: #060913;
+          --bg1: #0b1022;
+          --card: rgba(255,255,255,0.055);
+          --border: rgba(255,255,255,0.10);
+          --text: #e5e7eb;
+          --muted: #a7b0c0;
+          --primary: #3b82f6;
+          --accent: #38bdf8;
+          --hot: #ef4444;
+          --warm: #f97316;
+          --cold: #38bdf8;
+          --shadow: 0 14px 40px rgba(0,0,0,0.45);
+          --soft-shadow: 0 10px 26px rgba(0,0,0,0.35);
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+          background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(56,189,248,0.18), transparent 55%),
+            radial-gradient(1100px 500px at 90% 10%, rgba(59,130,246,0.16), transparent 50%),
+            linear-gradient(180deg, var(--bg0), var(--bg1));
+          color: var(--text);
+          padding: 26px 14px;
+        }
+
+        .page {
+          max-width: 1240px;
+          margin: 18px auto 34px auto;
+          padding: 30px;
+          background: rgba(255,255,255,0.03);
+          border: 1px solid var(--border);
+          border-radius: 24px;
+          backdrop-filter: blur(22px);
+          box-shadow: var(--shadow);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+          border-bottom: 1px solid rgba(255,255,255,0.08);
+          padding-bottom: 20px;
+          margin-bottom: 22px;
+        }
+
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .brand img {
+          width: 46px;
+          height: 46px;
+          object-fit: contain;
+          border-radius: 12px;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.10);
+          padding: 6px;
+        }
+
+        .brandName {
+          font-size: 18px;
+          font-weight: 900;
+          color: #ffffff;
+        }
+
+        .brandSub {
+          margin-top: 2px;
+          font-size: 12px;
+          color: var(--muted);
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          font-weight: 700;
+        }
+
+        .whatsappBtn {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          border: 1px solid rgba(34,197,94,0.35);
+          color: #ffffff;
+          background: linear-gradient(180deg, rgba(34,197,94,0.95), rgba(22,163,74,0.95));
+          border-radius: 999px;
+          padding: 10px 15px;
+          font-size: 13px;
+          font-weight: 900;
+          cursor: pointer;
+          box-shadow: 0 10px 24px rgba(22,163,74,0.22);
+          white-space: nowrap;
+        }
+
+        .whatsappBtn:hover {
+          filter: brightness(1.08);
+        }
+
+        .whatsappIcon {
+          width: 18px;
+          height: 18px;
+          display: inline-block;
+        }
+
+        .tag {
+          display: inline-flex;
+          align-items: center;
+          padding: 8px 12px;
+          border-radius: 999px;
+          background: rgba(56,189,248,0.10);
+          border: 1px solid rgba(56,189,248,0.25);
+          color: rgba(186,230,253,0.95);
+          font-size: 13px;
+          font-weight: 800;
+          white-space: nowrap;
+        }
+
+        .hero {
+          display: grid;
+          grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+          gap: 22px;
+          align-items: stretch;
+          margin-bottom: 22px;
+        }
+
+        .heroText {
+          background: rgba(255,255,255,0.035);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 20px;
+          padding: 22px;
+          box-shadow: var(--soft-shadow);
+        }
+
+        .kicker {
+          color: var(--muted);
+          font-size: 12px;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          margin-bottom: 12px;
+          font-weight: 800;
+        }
+
+        h1 {
+          margin: 0;
+          font-size: 34px;
+          line-height: 1.08;
+          color: var(--accent);
+          font-weight: 900;
+          max-width: 900px;
+        }
+
+        .subtitle {
+          margin-top: 12px;
+          color: rgba(229,231,235,0.84);
+          font-size: 15.5px;
+          line-height: 1.65;
+          max-width: 950px;
+        }
+
+        .summaryBox {
+          background: linear-gradient(180deg, rgba(59,130,246,0.16), rgba(255,255,255,0.035));
+          border: 1px solid rgba(56,189,248,0.22);
+          border-radius: 20px;
+          padding: 20px;
+          box-shadow: var(--soft-shadow);
+        }
+
+        .summaryTitle {
+          font-size: 13px;
+          text-transform: uppercase;
+          letter-spacing: .10em;
+          color: rgba(186,230,253,0.95);
+          font-weight: 900;
+          margin-bottom: 10px;
+        }
+
+        .summaryValue {
+          font-size: 32px;
+          font-weight: 900;
+          color: #ffffff;
+          line-height: 1.1;
+        }
+
+        .summarySub {
+          margin-top: 10px;
+          color: rgba(229,231,235,0.78);
+          font-size: 14px;
+          line-height: 1.5;
+        }
+
+        .entradaBox {
+          margin-top: 14px;
+          padding: 12px 14px;
+          border-radius: 14px;
+          background: rgba(56,189,248,0.10);
+          border: 1px solid rgba(56,189,248,0.25);
+          color: rgba(224,242,254,0.96);
+          font-size: 13px;
+          font-weight: 900;
+          display: none;
+        }
+
+        .economiaBox {
+          margin-top: 10px;
+          padding: 12px 14px;
+          border-radius: 14px;
+          background: rgba(34,197,94,0.10);
+          border: 1px solid rgba(34,197,94,0.25);
+          color: rgba(220,252,231,0.95);
+          font-size: 13px;
+          font-weight: 900;
+          display: none;
+        }
+
+        .methodBox {
+          margin: 22px 0;
+          background: rgba(255,255,255,0.045);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 18px;
+          padding: 16px 18px;
+          color: rgba(229,231,235,0.82);
+          font-size: 13.5px;
+          line-height: 1.6;
+        }
+
+        .methodBox strong {
+          color: #ffffff;
+        }
+
+        .cards {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 14px;
+          margin: 22px 0;
+        }
+
+        .card {
+          background: var(--card);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 18px;
+          box-shadow: var(--soft-shadow);
+          overflow: hidden;
+        }
+
+        .cardBody {
+          padding: 17px;
+        }
+
+        .metricLabel {
+          font-size: 11px;
+          line-height: 1.35;
+          text-transform: uppercase;
+          letter-spacing: .09em;
+          color: rgba(167,176,192,0.95);
+          font-weight: 900;
+          min-height: 32px;
+        }
+
+        .metricValue {
+          margin-top: 8px;
+          font-size: 25px;
+          line-height: 1.1;
+          font-weight: 900;
+          color: #ffffff;
+        }
+
+        .metricValue.blue {
+          color: var(--accent);
+        }
+
+        .metricHint {
+          margin-top: 8px;
+          color: rgba(167,176,192,0.88);
+          font-size: 11.5px;
+          line-height: 1.4;
+        }
+
+        .toolbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+          margin: 18px 0 14px 0;
+          flex-wrap: wrap;
+        }
+
+        .searchBox {
+          flex: 1;
+          min-width: 280px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background: rgba(255,255,255,0.065);
+          border: 1px solid rgba(255,255,255,0.10);
+          border-radius: 14px;
+          padding: 10px 12px;
+        }
+
+        .searchBox input {
+          width: 100%;
+          background: transparent;
+          border: 0;
+          outline: 0;
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        .searchBox input::placeholder {
+          color: rgba(167,176,192,0.75);
+        }
+
+        .actions {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        .btn {
+          border: 1px solid rgba(255,255,255,0.12);
+          color: #ffffff;
+          background: rgba(255,255,255,0.08);
+          border-radius: 12px;
+          padding: 10px 14px;
+          font-size: 13px;
+          font-weight: 900;
+          cursor: pointer;
+          transition: 0.15s ease;
+        }
+
+        .btn:hover {
+          background: rgba(56,189,248,0.16);
+          border-color: rgba(56,189,248,0.35);
+        }
+
+        .btn.primary {
+          background: linear-gradient(180deg, rgba(59,130,246,1), rgba(37,99,235,1));
+          box-shadow: 0 10px 24px rgba(37,99,235,0.28);
+        }
+
+        .tableCard {
+          background: var(--card);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 20px;
+          box-shadow: var(--soft-shadow);
+          overflow: hidden;
+        }
+
+        .tableHeader {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 18px;
+          padding: 20px;
+          border-bottom: 1px solid rgba(255,255,255,0.08);
+          background: linear-gradient(180deg, rgba(59,130,246,0.12), rgba(255,255,255,0.02));
+        }
+
+        .tableTitle {
+          margin: 0;
+          font-size: 21px;
+          color: #ffffff;
+          font-weight: 900;
+        }
+
+        .tableDesc {
+          margin-top: 8px;
+          color: rgba(229,231,235,0.76);
+          font-size: 14px;
+          line-height: 1.55;
+          max-width: 900px;
+        }
+
+        .tableWrap {
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: separate;
+          border-spacing: 0;
+          min-width: 1080px;
+        }
+
+        thead th {
+          position: sticky;
+          top: 0;
+          z-index: 2;
+          background: #f3f4f6;
+          color: #111827;
+          padding: 14px 14px;
+          font-size: 12px;
+          text-align: left;
+          text-transform: uppercase;
+          letter-spacing: .08em;
+          font-weight: 900;
+          border-bottom: 1px solid rgba(0,0,0,0.10);
+          line-height: 1.25;
+          white-space: normal;
+        }
+
+        tbody td {
+          padding: 14px;
+          border-bottom: 1px solid rgba(255,255,255,0.075);
+          font-size: 14px;
+          color: rgba(229,231,235,0.92);
+          vertical-align: middle;
+        }
+
+        tbody tr {
+          transition: 0.15s ease;
+        }
+
+        tbody tr:hover {
+          background: rgba(255,255,255,0.055);
+        }
+
+        tbody tr.selected {
+          background: rgba(56,189,248,0.105);
+          box-shadow: inset 4px 0 0 rgba(56,189,248,0.95);
+        }
+
+        tbody tr:last-child td {
+          border-bottom: 0;
+        }
+
+        .checkCell {
+          width: 64px;
+          text-align: center;
+        }
+
+        .municipioCheck {
+          width: 19px;
+          height: 19px;
+          accent-color: #38bdf8;
+          cursor: pointer;
+        }
+
+        .rank {
+          width: 70px;
+          font-weight: 900;
+          color: rgba(186,230,253,0.95);
+          text-align: center;
+        }
+
+        .municipio {
+          min-width: 220px;
+          font-weight: 900;
+          color: #ffffff;
+          letter-spacing: .01em;
+        }
+
+        .num {
+          text-align: right;
+          font-variant-numeric: tabular-nums;
+          font-weight: 900;
+          color: rgba(229,231,235,0.94);
+        }
+
+        th.num {
+          text-align: right;
+          color: #111827;
+        }
+
+        .destaque {
+          color: var(--accent);
+        }
+
+        .thBreak {
+          display: inline-block;
+          line-height: 1.2;
+        }
+
+        .thBreak span {
+          display: block;
+        }
+
+        .termometroCell {
+          min-width: 150px;
+        }
+
+        .termometroBox {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .termometroIcon {
+          position: relative;
+          width: 28px;
+          height: 58px;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+        }
+
+        .termometroTubo {
+          position: relative;
+          width: 12px;
+          height: 42px;
+          border-radius: 999px;
+          background: rgba(255,255,255,0.12);
+          border: 1px solid rgba(255,255,255,0.25);
+          overflow: hidden;
+          margin-top: 2px;
+          z-index: 2;
+        }
+
+        .termometroFill {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(180deg, #ef4444, #f97316, #38bdf8);
+          border-radius: 999px;
+          transition: height 0.3s ease;
+        }
+
+        .termometroBulbo {
+          position: absolute;
+          bottom: 2px;
+          width: 24px;
+          height: 24px;
+          border-radius: 999px;
+          background: radial-gradient(circle at 35% 35%, #fca5a5, #ef4444 58%, #991b1b);
+          border: 1px solid rgba(255,255,255,0.30);
+          box-shadow: 0 0 12px rgba(239,68,68,0.35);
+          z-index: 1;
+        }
+
+        .temperaturaTexto {
+          font-weight: 900;
+          color: #ffffff;
+          font-size: 14px;
+          min-width: 48px;
+        }
+
+        .selectedList {
+          margin-top: 18px;
+          background: rgba(255,255,255,0.045);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 18px;
+          padding: 16px;
+        }
+
+        .selectedTitle {
+          color: #ffffff;
+          font-size: 15px;
+          font-weight: 900;
+          margin-bottom: 10px;
+        }
+
+        .chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          border-radius: 999px;
+          padding: 8px 11px;
+          background: rgba(56,189,248,0.12);
+          border: 1px solid rgba(56,189,248,0.24);
+          color: rgba(224,242,254,0.96);
+          font-size: 12.5px;
+          font-weight: 800;
+        }
+
+        .emptyState {
+          color: rgba(167,176,192,0.88);
+          font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+          .hero {
+            grid-template-columns: 1fr;
+          }
+
+          .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          h1 {
+            font-size: 31px;
+          }
+        }
+
+        @media (max-width: 720px) {
+          body {
+            padding: 16px 10px;
+          }
+
+          .page {
+            padding: 20px 14px;
+            border-radius: 20px;
+          }
+
+          .topbar {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .cards {
+            grid-template-columns: 1fr;
+          }
+
+          h1 {
+            font-size: 26px;
+          }
+
+          .subtitle {
+            font-size: 14px;
+          }
+
+          .tableHeader {
+            flex-direction: column;
+          }
+
+          .metricValue {
+            font-size: 24px;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+
+      <main class="page">
+
+        <header class="topbar">
+          <div class="brand">
+            
+            <div>
+              <div class="brandName">Quadrify</div>
+              <div class="brandSub">Selecionador de Municípios</div>
+            </div>
+          </div>
+
+          <button class="whatsappBtn" id="enviarWhatsApp">
+            <svg class="whatsappIcon" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#ffffff" d="M16.04 3C9.42 3 4.04 8.38 4.04 15c0 2.12.56 4.19 1.62 6.01L4 29l8.2-1.61A11.9 11.9 0 0 0 16.04 27c6.62 0 12-5.38 12-12s-5.38-12-12-12Zm0 21.88c-1.82 0-3.6-.5-5.15-1.44l-.37-.22-4.08.8.83-3.97-.25-.4A9.83 9.83 0 0 1 6.16 15c0-5.45 4.43-9.88 9.88-9.88s9.88 4.43 9.88 9.88-4.43 9.88-9.88 9.88Zm5.42-7.37c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+            Enviar para o WhatsApp
+          </button>
+        </header>
+
+        <section class="hero">
+          <div class="heroText">
+            <div class="kicker">Cardápio de Territórios</div>
+            <h1>Escolha os municípios prioritários para a campanha</h1>
+
+            <div class="subtitle">
+              A temperatura de cada município foi calculada com base no potencial estratégico
+              do território para a campanha, combinando o peso eleitoral local com sinais de
+              aderência identificados pela inteligência territorial da Quadrify.
+            </div>
+          </div>
+
+          <div class="summaryBox">
+            <div class="summaryTitle">Valor estimado do projeto</div>
+            <div class="summaryValue" id="valorEstimado">R$ 0</div>
+            <div class="summarySub" id="valorDetalhe">
+              Selecione os municípios para calcular uma estimativa.
+            </div>
+            <div class="entradaBox" id="entradaBox">
+              Entrada: R$ 0
+            </div>
+            <div class="economiaBox" id="economiaBox">
+              Economia: R$ 0
+            </div>
+          </div>
+        </section>
+
+        <section class="methodBox">
+          <strong>Como ler a temperatura:</strong>
+          quanto maior a temperatura, maior a relevância estratégica daquele município para a campanha.
+          O indicador combina o peso eleitoral do município com a identificação da nossa inteligência
+          artificial sobre o potencial daquele território dentro da estratégia eleitoral.
+        </section>
+
+        <section class="cards">
+          <div class="card">
+            <div class="cardBody">
+              <div class="metricLabel">Municípios Selecionados</div>
+              <div class="metricValue blue" id="municipiosSelecionados">0</div>
+              <div class="metricHint">Quantidade escolhida pelo cliente.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardBody">
+              <div class="metricLabel">Soma Lula</div>
+              <div class="metricValue" id="somaLula">0</div>
+              <div class="metricHint">Total nos municípios selecionados.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardBody">
+              <div class="metricLabel">Soma Bolsonaro</div>
+              <div class="metricValue" id="somaBolsonaro">0</div>
+              <div class="metricHint">Total nos municípios selecionados.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardBody">
+              <div class="metricLabel">Soma Terceira Via</div>
+              <div class="metricValue" id="somaTerceiraVia">0</div>
+              <div class="metricHint">Demais candidaturas presidenciais.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <div class="searchBox">
+            <span>🔎</span>
+            <input type="text" id="buscaMunicipio" placeholder="Buscar município..." />
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="limparSelecao">Limpar seleção</button>
+            <button class="btn primary" id="selecionarTodos">Selecionar todos</button>
+          </div>
+        </section>
+
+        <section class="tableCard">
+          <div class="tableHeader">
+            <div>
+              <h2 class="tableTitle">Municípios Disponíveis</h2>
+              <div class="tableDesc">
+                Selecione os municípios que deseja incluir no projeto. A plataforma calcula automaticamente
+                o valor estimado conforme a quantidade escolhida e permite comparar o peso político de cada
+                território a partir dos votos presidenciais de Lula, Bolsonaro e Terceira Via.
+              </div>
+            </div>
+
+            <div class="tag">Clique Para Selecionar</div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Selecionar</th>
+                  <th>Ordem</th>
+                  <th>Município</th>
+                  <th>Temperatura</th>
+                  <th class="num">
+                    <span class="thBreak">
+                      <span>Valor</span>
+                      <span>Unitário</span>
+                    </span>
+                  </th>
+                  <th class="num">
+                    <span class="thBreak">
+                      <span>Votos do</span>
+                      <span>Lula</span>
+                    </span>
+                  </th>
+                  <th class="num">
+                    <span class="thBreak">
+                      <span>Votos do</span>
+                      <span>Bolsonaro</span>
+                    </span>
+                  </th>
+                  <th class="num">
+                    <span class="thBreak">
+                      <span>Votos da</span>
+                      <span>Terceira Via</span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody id="corpoTabela">
+                
+            <tr data-municipio="CAMPO GRANDE">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CAMPO GRANDE"
+                    >
+                </td>
+
+                <td class="rank">1</td>
+
+                <td class="municipio">CAMPO GRANDE</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CAMPO GRANDE | Temperatura estratégica: 100°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 100%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">100°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 2.160</td>
+                <td class="num">176.576</td>
+                <td class="num">278.642</td>
+                <td class="num">55.530</td>
+            </tr>
+        
+            <tr data-municipio="DOURADOS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="DOURADOS"
+                    >
+                </td>
+
+                <td class="rank">2</td>
+
+                <td class="municipio">DOURADOS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="DOURADOS | Temperatura estratégica: 98°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 98%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">98°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 1.320</td>
+                <td class="num">46.493</td>
+                <td class="num">72.596</td>
+                <td class="num">11.115</td>
+            </tr>
+        
+            <tr data-municipio="TRÊS LAGOAS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="TRÊS LAGOAS"
+                    >
+                </td>
+
+                <td class="rank">3</td>
+
+                <td class="municipio">TRÊS LAGOAS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="TRÊS LAGOAS | Temperatura estratégica: 97°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 97%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">97°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 1.320</td>
+                <td class="num">24.636</td>
+                <td class="num">33.397</td>
+                <td class="num">5.373</td>
+            </tr>
+        
+            <tr data-municipio="PONTA PORÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PONTA PORÃ"
+                    >
+                </td>
+
+                <td class="rank">4</td>
+
+                <td class="municipio">PONTA PORÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PONTA PORÃ | Temperatura estratégica: 95°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 95%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">95°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 1.320</td>
+                <td class="num">18.761</td>
+                <td class="num">28.616</td>
+                <td class="num">3.744</td>
+            </tr>
+        
+            <tr data-municipio="CORUMBÁ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CORUMBÁ"
+                    >
+                </td>
+
+                <td class="rank">5</td>
+
+                <td class="municipio">CORUMBÁ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CORUMBÁ | Temperatura estratégica: 94°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 94%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">94°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 1.320</td>
+                <td class="num">24.073</td>
+                <td class="num">22.949</td>
+                <td class="num">4.361</td>
+            </tr>
+        
+            <tr data-municipio="NAVIRAÍ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="NAVIRAÍ"
+                    >
+                </td>
+
+                <td class="rank">6</td>
+
+                <td class="municipio">NAVIRAÍ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="NAVIRAÍ | Temperatura estratégica: 92°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 92%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">92°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">9.124</td>
+                <td class="num">16.195</td>
+                <td class="num">1.683</td>
+            </tr>
+        
+            <tr data-municipio="NOVA ANDRADINA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="NOVA ANDRADINA"
+                    >
+                </td>
+
+                <td class="rank">7</td>
+
+                <td class="municipio">NOVA ANDRADINA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="NOVA ANDRADINA | Temperatura estratégica: 90°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 90%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">90°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">10.254</td>
+                <td class="num">13.211</td>
+                <td class="num">1.842</td>
+            </tr>
+        
+            <tr data-municipio="SIDROLÂNDIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SIDROLÂNDIA"
+                    >
+                </td>
+
+                <td class="rank">8</td>
+
+                <td class="municipio">SIDROLÂNDIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SIDROLÂNDIA | Temperatura estratégica: 89°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 89%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">89°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">10.845</td>
+                <td class="num">12.603</td>
+                <td class="num">1.540</td>
+            </tr>
+        
+            <tr data-municipio="AQUIDAUANA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="AQUIDAUANA"
+                    >
+                </td>
+
+                <td class="rank">9</td>
+
+                <td class="municipio">AQUIDAUANA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="AQUIDAUANA | Temperatura estratégica: 87°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 87%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">87°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">12.259</td>
+                <td class="num">11.937</td>
+                <td class="num">1.642</td>
+            </tr>
+        
+            <tr data-municipio="MARACAJU">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="MARACAJU"
+                    >
+                </td>
+
+                <td class="rank">10</td>
+
+                <td class="municipio">MARACAJU</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="MARACAJU | Temperatura estratégica: 86°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 86%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">86°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">7.072</td>
+                <td class="num">13.484</td>
+                <td class="num">1.132</td>
+            </tr>
+        
+            <tr data-municipio="PARANAÍBA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PARANAÍBA"
+                    >
+                </td>
+
+                <td class="rank">11</td>
+
+                <td class="municipio">PARANAÍBA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PARANAÍBA | Temperatura estratégica: 84°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 84%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">84°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">9.219</td>
+                <td class="num">11.266</td>
+                <td class="num">2.138</td>
+            </tr>
+        
+            <tr data-municipio="AMAMBAI">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="AMAMBAI"
+                    >
+                </td>
+
+                <td class="rank">12</td>
+
+                <td class="municipio">AMAMBAI</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="AMAMBAI | Temperatura estratégica: 82°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 82%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">82°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">8.358</td>
+                <td class="num">10.109</td>
+                <td class="num">1.061</td>
+            </tr>
+        
+            <tr data-municipio="RIO BRILHANTE">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="RIO BRILHANTE"
+                    >
+                </td>
+
+                <td class="rank">13</td>
+
+                <td class="municipio">RIO BRILHANTE</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="RIO BRILHANTE | Temperatura estratégica: 81°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 81%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">81°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">7.852</td>
+                <td class="num">10.106</td>
+                <td class="num">1.015</td>
+            </tr>
+        
+            <tr data-municipio="COXIM">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="COXIM"
+                    >
+                </td>
+
+                <td class="rank">14</td>
+
+                <td class="municipio">COXIM</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="COXIM | Temperatura estratégica: 79°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 79%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">79°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">8.298</td>
+                <td class="num">9.149</td>
+                <td class="num">1.239</td>
+            </tr>
+        
+            <tr data-municipio="SÃO GABRIEL DO OESTE">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SÃO GABRIEL DO OESTE"
+                    >
+                </td>
+
+                <td class="rank">15</td>
+
+                <td class="municipio">SÃO GABRIEL DO OESTE</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SÃO GABRIEL DO OESTE | Temperatura estratégica: 78°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 78%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">78°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.994</td>
+                <td class="num">10.198</td>
+                <td class="num">929</td>
+            </tr>
+        
+            <tr data-municipio="CHAPADÃO DO SUL">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CHAPADÃO DO SUL"
+                    >
+                </td>
+
+                <td class="rank">16</td>
+
+                <td class="municipio">CHAPADÃO DO SUL</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CHAPADÃO DO SUL | Temperatura estratégica: 76°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 76%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">76°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.350</td>
+                <td class="num">10.087</td>
+                <td class="num">695</td>
+            </tr>
+        
+            <tr data-municipio="CAARAPÓ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CAARAPÓ"
+                    >
+                </td>
+
+                <td class="rank">17</td>
+
+                <td class="municipio">CAARAPÓ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CAARAPÓ | Temperatura estratégica: 74°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 74%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">74°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">6.137</td>
+                <td class="num">9.003</td>
+                <td class="num">730</td>
+            </tr>
+        
+            <tr data-municipio="COSTA RICA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="COSTA RICA"
+                    >
+                </td>
+
+                <td class="rank">18</td>
+
+                <td class="municipio">COSTA RICA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="COSTA RICA | Temperatura estratégica: 73°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 73%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">73°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">6.034</td>
+                <td class="num">8.605</td>
+                <td class="num">963</td>
+            </tr>
+        
+            <tr data-municipio="IVINHEMA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="IVINHEMA"
+                    >
+                </td>
+
+                <td class="rank">19</td>
+
+                <td class="municipio">IVINHEMA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="IVINHEMA | Temperatura estratégica: 71°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 71%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">71°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.896</td>
+                <td class="num">8.504</td>
+                <td class="num">1.003</td>
+            </tr>
+        
+            <tr data-municipio="BONITO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BONITO"
+                    >
+                </td>
+
+                <td class="rank">20</td>
+
+                <td class="municipio">BONITO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BONITO | Temperatura estratégica: 69°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 69%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">69°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.113</td>
+                <td class="num">7.340</td>
+                <td class="num">784</td>
+            </tr>
+        
+            <tr data-municipio="APARECIDA DO TABOADO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="APARECIDA DO TABOADO"
+                    >
+                </td>
+
+                <td class="rank">21</td>
+
+                <td class="municipio">APARECIDA DO TABOADO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="APARECIDA DO TABOADO | Temperatura estratégica: 68°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 68%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">68°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.032</td>
+                <td class="num">7.221</td>
+                <td class="num">1.048</td>
+            </tr>
+        
+            <tr data-municipio="JARDIM">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="JARDIM"
+                    >
+                </td>
+
+                <td class="rank">22</td>
+
+                <td class="municipio">JARDIM</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="JARDIM | Temperatura estratégica: 66°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 66%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">66°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.757</td>
+                <td class="num">7.401</td>
+                <td class="num">792</td>
+            </tr>
+        
+            <tr data-municipio="BATAGUASSU">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BATAGUASSU"
+                    >
+                </td>
+
+                <td class="rank">23</td>
+
+                <td class="municipio">BATAGUASSU</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BATAGUASSU | Temperatura estratégica: 65°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 65%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">65°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.748</td>
+                <td class="num">6.768</td>
+                <td class="num">1.085</td>
+            </tr>
+        
+            <tr data-municipio="ANASTÁCIO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ANASTÁCIO"
+                    >
+                </td>
+
+                <td class="rank">24</td>
+
+                <td class="municipio">ANASTÁCIO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ANASTÁCIO | Temperatura estratégica: 63°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 63%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">63°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">6.034</td>
+                <td class="num">6.364</td>
+                <td class="num">858</td>
+            </tr>
+        
+            <tr data-municipio="MIRANDA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="MIRANDA"
+                    >
+                </td>
+
+                <td class="rank">25</td>
+
+                <td class="municipio">MIRANDA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="MIRANDA | Temperatura estratégica: 61°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 61%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">61°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">8.380</td>
+                <td class="num">5.194</td>
+                <td class="num">697</td>
+            </tr>
+        
+            <tr data-municipio="FÁTIMA DO SUL">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="FÁTIMA DO SUL"
+                    >
+                </td>
+
+                <td class="rank">26</td>
+
+                <td class="municipio">FÁTIMA DO SUL</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="FÁTIMA DO SUL | Temperatura estratégica: 60°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 60%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">60°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.610</td>
+                <td class="num">6.025</td>
+                <td class="num">1.026</td>
+            </tr>
+        
+            <tr data-municipio="BELA VISTA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BELA VISTA"
+                    >
+                </td>
+
+                <td class="rank">27</td>
+
+                <td class="municipio">BELA VISTA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BELA VISTA | Temperatura estratégica: 58°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 58%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">58°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.904</td>
+                <td class="num">6.129</td>
+                <td class="num">634</td>
+            </tr>
+        
+            <tr data-municipio="ITAPORÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ITAPORÃ"
+                    >
+                </td>
+
+                <td class="rank">28</td>
+
+                <td class="municipio">ITAPORÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ITAPORÃ | Temperatura estratégica: 57°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 57%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">57°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.854</td>
+                <td class="num">6.452</td>
+                <td class="num">624</td>
+            </tr>
+        
+            <tr data-municipio="CASSILÂNDIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CASSILÂNDIA"
+                    >
+                </td>
+
+                <td class="rank">29</td>
+
+                <td class="municipio">CASSILÂNDIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CASSILÂNDIA | Temperatura estratégica: 55°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 55%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">55°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.598</td>
+                <td class="num">6.252</td>
+                <td class="num">1.059</td>
+            </tr>
+        
+            <tr data-municipio="MUNDO NOVO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="MUNDO NOVO"
+                    >
+                </td>
+
+                <td class="rank">30</td>
+
+                <td class="municipio">MUNDO NOVO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="MUNDO NOVO | Temperatura estratégica: 53°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 53%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">53°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.863</td>
+                <td class="num">6.025</td>
+                <td class="num">519</td>
+            </tr>
+        
+            <tr data-municipio="NOVA ALVORADA DO SUL">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="NOVA ALVORADA DO SUL"
+                    >
+                </td>
+
+                <td class="rank">31</td>
+
+                <td class="municipio">NOVA ALVORADA DO SUL</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="NOVA ALVORADA DO SUL | Temperatura estratégica: 52°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 52%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">52°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.832</td>
+                <td class="num">5.383</td>
+                <td class="num">591</td>
+            </tr>
+        
+            <tr data-municipio="RIO VERDE DE MATO GROSSO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="RIO VERDE DE MATO GROSSO"
+                    >
+                </td>
+
+                <td class="rank">32</td>
+
+                <td class="municipio">RIO VERDE DE MATO GROSSO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="RIO VERDE DE MATO GROSSO | Temperatura estratégica: 50°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 50%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">50°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.462</td>
+                <td class="num">5.493</td>
+                <td class="num">552</td>
+            </tr>
+        
+            <tr data-municipio="RIBAS DO RIO PARDO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="RIBAS DO RIO PARDO"
+                    >
+                </td>
+
+                <td class="rank">33</td>
+
+                <td class="municipio">RIBAS DO RIO PARDO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="RIBAS DO RIO PARDO | Temperatura estratégica: 49°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 49%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">49°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.387</td>
+                <td class="num">4.865</td>
+                <td class="num">691</td>
+            </tr>
+        
+            <tr data-municipio="LADÁRIO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="LADÁRIO"
+                    >
+                </td>
+
+                <td class="rank">34</td>
+
+                <td class="municipio">LADÁRIO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="LADÁRIO | Temperatura estratégica: 47°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 47%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">47°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.732</td>
+                <td class="num">4.566</td>
+                <td class="num">822</td>
+            </tr>
+        
+            <tr data-municipio="TERENOS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="TERENOS"
+                    >
+                </td>
+
+                <td class="rank">35</td>
+
+                <td class="municipio">TERENOS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="TERENOS | Temperatura estratégica: 45°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 45%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">45°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.669</td>
+                <td class="num">4.542</td>
+                <td class="num">944</td>
+            </tr>
+        
+            <tr data-municipio="ITAQUIRAÍ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ITAQUIRAÍ"
+                    >
+                </td>
+
+                <td class="rank">36</td>
+
+                <td class="municipio">ITAQUIRAÍ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ITAQUIRAÍ | Temperatura estratégica: 44°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 44%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">44°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">5.227</td>
+                <td class="num">4.117</td>
+                <td class="num">593</td>
+            </tr>
+        
+            <tr data-municipio="CORONEL SAPUCAIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CORONEL SAPUCAIA"
+                    >
+                </td>
+
+                <td class="rank">37</td>
+
+                <td class="municipio">CORONEL SAPUCAIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CORONEL SAPUCAIA | Temperatura estratégica: 42°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 42%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">42°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">4.254</td>
+                <td class="num">4.254</td>
+                <td class="num">360</td>
+            </tr>
+        
+            <tr data-municipio="CAMAPUÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CAMAPUÃ"
+                    >
+                </td>
+
+                <td class="rank">38</td>
+
+                <td class="municipio">CAMAPUÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CAMAPUÃ | Temperatura estratégica: 41°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 41%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">41°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.559</td>
+                <td class="num">4.253</td>
+                <td class="num">566</td>
+            </tr>
+        
+            <tr data-municipio="SONORA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SONORA"
+                    >
+                </td>
+
+                <td class="rank">39</td>
+
+                <td class="municipio">SONORA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SONORA | Temperatura estratégica: 39°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 39%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">39°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.567</td>
+                <td class="num">4.269</td>
+                <td class="num">391</td>
+            </tr>
+        
+            <tr data-municipio="ÁGUA CLARA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ÁGUA CLARA"
+                    >
+                </td>
+
+                <td class="rank">40</td>
+
+                <td class="municipio">ÁGUA CLARA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ÁGUA CLARA | Temperatura estratégica: 37°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 37%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">37°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.428</td>
+                <td class="num">4.181</td>
+                <td class="num">475</td>
+            </tr>
+        
+            <tr data-municipio="IGUATEMI">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="IGUATEMI"
+                    >
+                </td>
+
+                <td class="rank">41</td>
+
+                <td class="municipio">IGUATEMI</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="IGUATEMI | Temperatura estratégica: 36°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 36%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">36°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.997</td>
+                <td class="num">4.242</td>
+                <td class="num">363</td>
+            </tr>
+        
+            <tr data-municipio="DEODÁPOLIS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="DEODÁPOLIS"
+                    >
+                </td>
+
+                <td class="rank">42</td>
+
+                <td class="municipio">DEODÁPOLIS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="DEODÁPOLIS | Temperatura estratégica: 34°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 34%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">34°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.452</td>
+                <td class="num">3.849</td>
+                <td class="num">544</td>
+            </tr>
+        
+            <tr data-municipio="NIOAQUE">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="NIOAQUE"
+                    >
+                </td>
+
+                <td class="rank">43</td>
+
+                <td class="municipio">NIOAQUE</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="NIOAQUE | Temperatura estratégica: 32°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 32%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">32°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.692</td>
+                <td class="num">3.813</td>
+                <td class="num">401</td>
+            </tr>
+        
+            <tr data-municipio="ELDORADO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ELDORADO"
+                    >
+                </td>
+
+                <td class="rank">44</td>
+
+                <td class="municipio">ELDORADO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ELDORADO | Temperatura estratégica: 31°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 31%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">31°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.378</td>
+                <td class="num">3.433</td>
+                <td class="num">383</td>
+            </tr>
+        
+            <tr data-municipio="BRASILÂNDIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BRASILÂNDIA"
+                    >
+                </td>
+
+                <td class="rank">45</td>
+
+                <td class="municipio">BRASILÂNDIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BRASILÂNDIA | Temperatura estratégica: 29°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 29%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">29°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.451</td>
+                <td class="num">3.296</td>
+                <td class="num">490</td>
+            </tr>
+        
+            <tr data-municipio="ARAL MOREIRA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ARAL MOREIRA"
+                    >
+                </td>
+
+                <td class="rank">46</td>
+
+                <td class="municipio">ARAL MOREIRA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ARAL MOREIRA | Temperatura estratégica: 28°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 28%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">28°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.812</td>
+                <td class="num">2.962</td>
+                <td class="num">231</td>
+            </tr>
+        
+            <tr data-municipio="ANGÉLICA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ANGÉLICA"
+                    >
+                </td>
+
+                <td class="rank">47</td>
+
+                <td class="municipio">ANGÉLICA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ANGÉLICA | Temperatura estratégica: 26°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 26%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">26°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.024</td>
+                <td class="num">2.788</td>
+                <td class="num">464</td>
+            </tr>
+        
+            <tr data-municipio="BATAYPORÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BATAYPORÃ"
+                    >
+                </td>
+
+                <td class="rank">48</td>
+
+                <td class="municipio">BATAYPORÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BATAYPORÃ | Temperatura estratégica: 24°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 24%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">24°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.753</td>
+                <td class="num">2.815</td>
+                <td class="num">453</td>
+            </tr>
+        
+            <tr data-municipio="SETE QUEDAS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SETE QUEDAS"
+                    >
+                </td>
+
+                <td class="rank">49</td>
+
+                <td class="municipio">SETE QUEDAS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SETE QUEDAS | Temperatura estratégica: 23°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 23%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">23°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.967</td>
+                <td class="num">3.136</td>
+                <td class="num">280</td>
+            </tr>
+        
+            <tr data-municipio="GLÓRIA DE DOURADOS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="GLÓRIA DE DOURADOS"
+                    >
+                </td>
+
+                <td class="rank">50</td>
+
+                <td class="municipio">GLÓRIA DE DOURADOS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="GLÓRIA DE DOURADOS | Temperatura estratégica: 21°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 21%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">21°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.630</td>
+                <td class="num">2.842</td>
+                <td class="num">407</td>
+            </tr>
+        
+            <tr data-municipio="ANTÔNIO JOÃO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ANTÔNIO JOÃO"
+                    >
+                </td>
+
+                <td class="rank">51</td>
+
+                <td class="municipio">ANTÔNIO JOÃO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ANTÔNIO JOÃO | Temperatura estratégica: 20°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 20%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">20°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.648</td>
+                <td class="num">2.730</td>
+                <td class="num">321</td>
+            </tr>
+        
+            <tr data-municipio="GUIA LOPES DA LAGUNA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="GUIA LOPES DA LAGUNA"
+                    >
+                </td>
+
+                <td class="rank">52</td>
+
+                <td class="municipio">GUIA LOPES DA LAGUNA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="GUIA LOPES DA LAGUNA | Temperatura estratégica: 18°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 18%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">18°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.433</td>
+                <td class="num">2.759</td>
+                <td class="num">355</td>
+            </tr>
+        
+            <tr data-municipio="PORTO MURTINHO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PORTO MURTINHO"
+                    >
+                </td>
+
+                <td class="rank">53</td>
+
+                <td class="municipio">PORTO MURTINHO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PORTO MURTINHO | Temperatura estratégica: 16°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 16%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">16°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.596</td>
+                <td class="num">2.697</td>
+                <td class="num">202</td>
+            </tr>
+        
+            <tr data-municipio="PARANHOS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PARANHOS"
+                    >
+                </td>
+
+                <td class="rank">54</td>
+
+                <td class="municipio">PARANHOS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PARANHOS | Temperatura estratégica: 15°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 15%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">15°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.419</td>
+                <td class="num">2.346</td>
+                <td class="num">289</td>
+            </tr>
+        
+            <tr data-municipio="DOIS IRMÃOS DO BURITI">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="DOIS IRMÃOS DO BURITI"
+                    >
+                </td>
+
+                <td class="rank">55</td>
+
+                <td class="municipio">DOIS IRMÃOS DO BURITI</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="DOIS IRMÃOS DO BURITI | Temperatura estratégica: 13°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 13%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">13°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.853</td>
+                <td class="num">1.963</td>
+                <td class="num">387</td>
+            </tr>
+        
+            <tr data-municipio="BODOQUENA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BODOQUENA"
+                    >
+                </td>
+
+                <td class="rank">56</td>
+
+                <td class="municipio">BODOQUENA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BODOQUENA | Temperatura estratégica: 12°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 12%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">12°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.343</td>
+                <td class="num">2.289</td>
+                <td class="num">368</td>
+            </tr>
+        
+            <tr data-municipio="LAGUNA CARAPÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="LAGUNA CARAPÃ"
+                    >
+                </td>
+
+                <td class="rank">57</td>
+
+                <td class="municipio">LAGUNA CARAPÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="LAGUNA CARAPÃ | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.668</td>
+                <td class="num">2.393</td>
+                <td class="num">234</td>
+            </tr>
+        
+            <tr data-municipio="INOCÊNCIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="INOCÊNCIA"
+                    >
+                </td>
+
+                <td class="rank">58</td>
+
+                <td class="municipio">INOCÊNCIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="INOCÊNCIA | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.794</td>
+                <td class="num">2.293</td>
+                <td class="num">367</td>
+            </tr>
+        
+            <tr data-municipio="BANDEIRANTES">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="BANDEIRANTES"
+                    >
+                </td>
+
+                <td class="rank">59</td>
+
+                <td class="municipio">BANDEIRANTES</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="BANDEIRANTES | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.072</td>
+                <td class="num">2.223</td>
+                <td class="num">377</td>
+            </tr>
+        
+            <tr data-municipio="DOURADINA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="DOURADINA"
+                    >
+                </td>
+
+                <td class="rank">60</td>
+
+                <td class="municipio">DOURADINA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="DOURADINA | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.553</td>
+                <td class="num">2.222</td>
+                <td class="num">209</td>
+            </tr>
+        
+            <tr data-municipio="PEDRO GOMES">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PEDRO GOMES"
+                    >
+                </td>
+
+                <td class="rank">61</td>
+
+                <td class="municipio">PEDRO GOMES</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PEDRO GOMES | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.002</td>
+                <td class="num">2.063</td>
+                <td class="num">220</td>
+            </tr>
+        
+            <tr data-municipio="PARAÍSO DAS ÁGUAS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="PARAÍSO DAS ÁGUAS"
+                    >
+                </td>
+
+                <td class="rank">62</td>
+
+                <td class="municipio">PARAÍSO DAS ÁGUAS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="PARAÍSO DAS ÁGUAS | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">888</td>
+                <td class="num">1.905</td>
+                <td class="num">192</td>
+            </tr>
+        
+            <tr data-municipio="ANAURILÂNDIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ANAURILÂNDIA"
+                    >
+                </td>
+
+                <td class="rank">63</td>
+
+                <td class="municipio">ANAURILÂNDIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ANAURILÂNDIA | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.320</td>
+                <td class="num">1.897</td>
+                <td class="num">356</td>
+            </tr>
+        
+            <tr data-municipio="SELVÍRIA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SELVÍRIA"
+                    >
+                </td>
+
+                <td class="rank">64</td>
+
+                <td class="municipio">SELVÍRIA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SELVÍRIA | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.835</td>
+                <td class="num">1.842</td>
+                <td class="num">291</td>
+            </tr>
+        
+            <tr data-municipio="JUTI">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="JUTI"
+                    >
+                </td>
+
+                <td class="rank">65</td>
+
+                <td class="municipio">JUTI</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="JUTI | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.084</td>
+                <td class="num">1.793</td>
+                <td class="num">166</td>
+            </tr>
+        
+            <tr data-municipio="JARAGUARI">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="JARAGUARI"
+                    >
+                </td>
+
+                <td class="rank">66</td>
+
+                <td class="municipio">JARAGUARI</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="JARAGUARI | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.889</td>
+                <td class="num">1.771</td>
+                <td class="num">322</td>
+            </tr>
+        
+            <tr data-municipio="CARACOL">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CARACOL"
+                    >
+                </td>
+
+                <td class="rank">67</td>
+
+                <td class="municipio">CARACOL</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CARACOL | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.550</td>
+                <td class="num">1.771</td>
+                <td class="num">138</td>
+            </tr>
+        
+            <tr data-municipio="SANTA RITA DO PARDO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="SANTA RITA DO PARDO"
+                    >
+                </td>
+
+                <td class="rank">68</td>
+
+                <td class="municipio">SANTA RITA DO PARDO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="SANTA RITA DO PARDO | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.613</td>
+                <td class="num">1.721</td>
+                <td class="num">306</td>
+            </tr>
+        
+            <tr data-municipio="VICENTINA">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="VICENTINA"
+                    >
+                </td>
+
+                <td class="rank">69</td>
+
+                <td class="municipio">VICENTINA</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="VICENTINA | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">2.528</td>
+                <td class="num">1.632</td>
+                <td class="num">410</td>
+            </tr>
+        
+            <tr data-municipio="ROCHEDO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ROCHEDO"
+                    >
+                </td>
+
+                <td class="rank">70</td>
+
+                <td class="municipio">ROCHEDO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ROCHEDO | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.399</td>
+                <td class="num">1.603</td>
+                <td class="num">307</td>
+            </tr>
+        
+            <tr data-municipio="JATEÍ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="JATEÍ"
+                    >
+                </td>
+
+                <td class="rank">71</td>
+
+                <td class="municipio">JATEÍ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="JATEÍ | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.537</td>
+                <td class="num">1.527</td>
+                <td class="num">254</td>
+            </tr>
+        
+            <tr data-municipio="TACURU">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="TACURU"
+                    >
+                </td>
+
+                <td class="rank">72</td>
+
+                <td class="municipio">TACURU</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="TACURU | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.034</td>
+                <td class="num">1.474</td>
+                <td class="num">241</td>
+            </tr>
+        
+            <tr data-municipio="RIO NEGRO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="RIO NEGRO"
+                    >
+                </td>
+
+                <td class="rank">73</td>
+
+                <td class="municipio">RIO NEGRO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="RIO NEGRO | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.338</td>
+                <td class="num">1.399</td>
+                <td class="num">231</td>
+            </tr>
+        
+            <tr data-municipio="CORGUINHO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="CORGUINHO"
+                    >
+                </td>
+
+                <td class="rank">74</td>
+
+                <td class="municipio">CORGUINHO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="CORGUINHO | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.352</td>
+                <td class="num">1.384</td>
+                <td class="num">246</td>
+            </tr>
+        
+            <tr data-municipio="NOVO HORIZONTE DO SUL">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="NOVO HORIZONTE DO SUL"
+                    >
+                </td>
+
+                <td class="rank">75</td>
+
+                <td class="municipio">NOVO HORIZONTE DO SUL</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="NOVO HORIZONTE DO SUL | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.431</td>
+                <td class="num">1.275</td>
+                <td class="num">196</td>
+            </tr>
+        
+            <tr data-municipio="JAPORÃ">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="JAPORÃ"
+                    >
+                </td>
+
+                <td class="rank">76</td>
+
+                <td class="municipio">JAPORÃ</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="JAPORÃ | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">3.049</td>
+                <td class="num">1.169</td>
+                <td class="num">139</td>
+            </tr>
+        
+            <tr data-municipio="TAQUARUSSU">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="TAQUARUSSU"
+                    >
+                </td>
+
+                <td class="rank">77</td>
+
+                <td class="municipio">TAQUARUSSU</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="TAQUARUSSU | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.516</td>
+                <td class="num">1.131</td>
+                <td class="num">109</td>
+            </tr>
+        
+            <tr data-municipio="ALCINÓPOLIS">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="ALCINÓPOLIS"
+                    >
+                </td>
+
+                <td class="rank">78</td>
+
+                <td class="municipio">ALCINÓPOLIS</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="ALCINÓPOLIS | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">1.306</td>
+                <td class="num">1.123</td>
+                <td class="num">201</td>
+            </tr>
+        
+            <tr data-municipio="FIGUEIRÃO">
+                <td class="checkCell">
+                    <input 
+                        type="checkbox" 
+                        class="municipioCheck" 
+                        data-municipio="FIGUEIRÃO"
+                    >
+                </td>
+
+                <td class="rank">79</td>
+
+                <td class="municipio">FIGUEIRÃO</td>
+
+                <td class="termometroCell">
+                    <div class="termometroBox">
+                        <div class="termometroIcon" title="FIGUEIRÃO | Temperatura estratégica: 0°C | Indicador calculado pela inteligência territorial da Quadrify">
+                            <div class="termometroTubo">
+                                <div class="termometroFill" style="height: 0%;"></div>
+                            </div>
+                            <div class="termometroBulbo"></div>
+                        </div>
+                        <div class="temperaturaTexto">0°C</div>
+                    </div>
+                </td>
+
+                <td class="num destaque">R$ 960</td>
+                <td class="num">876</td>
+                <td class="num">884</td>
+                <td class="num">164</td>
+            </tr>
+        
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="selectedList">
+          <div class="selectedTitle">Municípios Selecionados</div>
+          <div class="chips" id="listaSelecionados">
+            <span class="emptyState">Nenhum município selecionado ainda.</span>
+          </div>
+        </section>
+
+      </main>
+
+      <script>
+        const municipiosData = [{"posicao": 1, "municipio": "CAMPO GRANDE", "temperatura": 100, "valor_unitario": 2160, "municipio_grande_preco": true, "votos_lula": 176576, "votos_bolsonaro": 278642, "votos_terceira_via": 55530, "total_presidencial": 510748}, {"posicao": 2, "municipio": "DOURADOS", "temperatura": 98, "valor_unitario": 1320, "municipio_grande_preco": false, "votos_lula": 46493, "votos_bolsonaro": 72596, "votos_terceira_via": 11115, "total_presidencial": 130204}, {"posicao": 3, "municipio": "TRÊS LAGOAS", "temperatura": 97, "valor_unitario": 1320, "municipio_grande_preco": false, "votos_lula": 24636, "votos_bolsonaro": 33397, "votos_terceira_via": 5373, "total_presidencial": 63406}, {"posicao": 4, "municipio": "PONTA PORÃ", "temperatura": 95, "valor_unitario": 1320, "municipio_grande_preco": false, "votos_lula": 18761, "votos_bolsonaro": 28616, "votos_terceira_via": 3744, "total_presidencial": 51121}, {"posicao": 5, "municipio": "CORUMBÁ", "temperatura": 94, "valor_unitario": 1320, "municipio_grande_preco": false, "votos_lula": 24073, "votos_bolsonaro": 22949, "votos_terceira_via": 4361, "total_presidencial": 51383}, {"posicao": 6, "municipio": "NAVIRAÍ", "temperatura": 92, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 9124, "votos_bolsonaro": 16195, "votos_terceira_via": 1683, "total_presidencial": 27002}, {"posicao": 7, "municipio": "NOVA ANDRADINA", "temperatura": 90, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 10254, "votos_bolsonaro": 13211, "votos_terceira_via": 1842, "total_presidencial": 25307}, {"posicao": 8, "municipio": "SIDROLÂNDIA", "temperatura": 89, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 10845, "votos_bolsonaro": 12603, "votos_terceira_via": 1540, "total_presidencial": 24988}, {"posicao": 9, "municipio": "AQUIDAUANA", "temperatura": 87, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 12259, "votos_bolsonaro": 11937, "votos_terceira_via": 1642, "total_presidencial": 25838}, {"posicao": 10, "municipio": "MARACAJU", "temperatura": 86, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 7072, "votos_bolsonaro": 13484, "votos_terceira_via": 1132, "total_presidencial": 21688}, {"posicao": 11, "municipio": "PARANAÍBA", "temperatura": 84, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 9219, "votos_bolsonaro": 11266, "votos_terceira_via": 2138, "total_presidencial": 22623}, {"posicao": 12, "municipio": "AMAMBAI", "temperatura": 82, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 8358, "votos_bolsonaro": 10109, "votos_terceira_via": 1061, "total_presidencial": 19528}, {"posicao": 13, "municipio": "RIO BRILHANTE", "temperatura": 81, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 7852, "votos_bolsonaro": 10106, "votos_terceira_via": 1015, "total_presidencial": 18973}, {"posicao": 14, "municipio": "COXIM", "temperatura": 79, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 8298, "votos_bolsonaro": 9149, "votos_terceira_via": 1239, "total_presidencial": 18686}, {"posicao": 15, "municipio": "SÃO GABRIEL DO OESTE", "temperatura": 78, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4994, "votos_bolsonaro": 10198, "votos_terceira_via": 929, "total_presidencial": 16121}, {"posicao": 16, "municipio": "CHAPADÃO DO SUL", "temperatura": 76, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4350, "votos_bolsonaro": 10087, "votos_terceira_via": 695, "total_presidencial": 15132}, {"posicao": 17, "municipio": "CAARAPÓ", "temperatura": 74, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 6137, "votos_bolsonaro": 9003, "votos_terceira_via": 730, "total_presidencial": 15870}, {"posicao": 18, "municipio": "COSTA RICA", "temperatura": 73, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 6034, "votos_bolsonaro": 8605, "votos_terceira_via": 963, "total_presidencial": 15602}, {"posicao": 19, "municipio": "IVINHEMA", "temperatura": 71, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5896, "votos_bolsonaro": 8504, "votos_terceira_via": 1003, "total_presidencial": 15403}, {"posicao": 20, "municipio": "BONITO", "temperatura": 69, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5113, "votos_bolsonaro": 7340, "votos_terceira_via": 784, "total_presidencial": 13237}, {"posicao": 21, "municipio": "APARECIDA DO TABOADO", "temperatura": 68, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5032, "votos_bolsonaro": 7221, "votos_terceira_via": 1048, "total_presidencial": 13301}, {"posicao": 22, "municipio": "JARDIM", "temperatura": 66, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4757, "votos_bolsonaro": 7401, "votos_terceira_via": 792, "total_presidencial": 12950}, {"posicao": 23, "municipio": "BATAGUASSU", "temperatura": 65, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5748, "votos_bolsonaro": 6768, "votos_terceira_via": 1085, "total_presidencial": 13601}, {"posicao": 24, "municipio": "ANASTÁCIO", "temperatura": 63, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 6034, "votos_bolsonaro": 6364, "votos_terceira_via": 858, "total_presidencial": 13256}, {"posicao": 25, "municipio": "MIRANDA", "temperatura": 61, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 8380, "votos_bolsonaro": 5194, "votos_terceira_via": 697, "total_presidencial": 14271}, {"posicao": 26, "municipio": "FÁTIMA DO SUL", "temperatura": 60, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5610, "votos_bolsonaro": 6025, "votos_terceira_via": 1026, "total_presidencial": 12661}, {"posicao": 27, "municipio": "BELA VISTA", "temperatura": 58, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4904, "votos_bolsonaro": 6129, "votos_terceira_via": 634, "total_presidencial": 11667}, {"posicao": 28, "municipio": "ITAPORÃ", "temperatura": 57, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3854, "votos_bolsonaro": 6452, "votos_terceira_via": 624, "total_presidencial": 10930}, {"posicao": 29, "municipio": "CASSILÂNDIA", "temperatura": 55, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3598, "votos_bolsonaro": 6252, "votos_terceira_via": 1059, "total_presidencial": 10909}, {"posicao": 30, "municipio": "MUNDO NOVO", "temperatura": 53, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3863, "votos_bolsonaro": 6025, "votos_terceira_via": 519, "total_presidencial": 10407}, {"posicao": 31, "municipio": "NOVA ALVORADA DO SUL", "temperatura": 52, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4832, "votos_bolsonaro": 5383, "votos_terceira_via": 591, "total_presidencial": 10806}, {"posicao": 32, "municipio": "RIO VERDE DE MATO GROSSO", "temperatura": 50, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4462, "votos_bolsonaro": 5493, "votos_terceira_via": 552, "total_presidencial": 10507}, {"posicao": 33, "municipio": "RIBAS DO RIO PARDO", "temperatura": 49, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4387, "votos_bolsonaro": 4865, "votos_terceira_via": 691, "total_presidencial": 9943}, {"posicao": 34, "municipio": "LADÁRIO", "temperatura": 47, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4732, "votos_bolsonaro": 4566, "votos_terceira_via": 822, "total_presidencial": 10120}, {"posicao": 35, "municipio": "TERENOS", "temperatura": 45, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4669, "votos_bolsonaro": 4542, "votos_terceira_via": 944, "total_presidencial": 10155}, {"posicao": 36, "municipio": "ITAQUIRAÍ", "temperatura": 44, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 5227, "votos_bolsonaro": 4117, "votos_terceira_via": 593, "total_presidencial": 9937}, {"posicao": 37, "municipio": "CORONEL SAPUCAIA", "temperatura": 42, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 4254, "votos_bolsonaro": 4254, "votos_terceira_via": 360, "total_presidencial": 8868}, {"posicao": 38, "municipio": "CAMAPUÃ", "temperatura": 41, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3559, "votos_bolsonaro": 4253, "votos_terceira_via": 566, "total_presidencial": 8378}, {"posicao": 39, "municipio": "SONORA", "temperatura": 39, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3567, "votos_bolsonaro": 4269, "votos_terceira_via": 391, "total_presidencial": 8227}, {"posicao": 40, "municipio": "ÁGUA CLARA", "temperatura": 37, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3428, "votos_bolsonaro": 4181, "votos_terceira_via": 475, "total_presidencial": 8084}, {"posicao": 41, "municipio": "IGUATEMI", "temperatura": 36, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2997, "votos_bolsonaro": 4242, "votos_terceira_via": 363, "total_presidencial": 7602}, {"posicao": 42, "municipio": "DEODÁPOLIS", "temperatura": 34, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3452, "votos_bolsonaro": 3849, "votos_terceira_via": 544, "total_presidencial": 7845}, {"posicao": 43, "municipio": "NIOAQUE", "temperatura": 32, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3692, "votos_bolsonaro": 3813, "votos_terceira_via": 401, "total_presidencial": 7906}, {"posicao": 44, "municipio": "ELDORADO", "temperatura": 31, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2378, "votos_bolsonaro": 3433, "votos_terceira_via": 383, "total_presidencial": 6194}, {"posicao": 45, "municipio": "BRASILÂNDIA", "temperatura": 29, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2451, "votos_bolsonaro": 3296, "votos_terceira_via": 490, "total_presidencial": 6237}, {"posicao": 46, "municipio": "ARAL MOREIRA", "temperatura": 28, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2812, "votos_bolsonaro": 2962, "votos_terceira_via": 231, "total_presidencial": 6005}, {"posicao": 47, "municipio": "ANGÉLICA", "temperatura": 26, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3024, "votos_bolsonaro": 2788, "votos_terceira_via": 464, "total_presidencial": 6276}, {"posicao": 48, "municipio": "BATAYPORÃ", "temperatura": 24, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2753, "votos_bolsonaro": 2815, "votos_terceira_via": 453, "total_presidencial": 6021}, {"posicao": 49, "municipio": "SETE QUEDAS", "temperatura": 23, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1967, "votos_bolsonaro": 3136, "votos_terceira_via": 280, "total_presidencial": 5383}, {"posicao": 50, "municipio": "GLÓRIA DE DOURADOS", "temperatura": 21, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2630, "votos_bolsonaro": 2842, "votos_terceira_via": 407, "total_presidencial": 5879}, {"posicao": 51, "municipio": "ANTÔNIO JOÃO", "temperatura": 20, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2648, "votos_bolsonaro": 2730, "votos_terceira_via": 321, "total_presidencial": 5699}, {"posicao": 52, "municipio": "GUIA LOPES DA LAGUNA", "temperatura": 18, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2433, "votos_bolsonaro": 2759, "votos_terceira_via": 355, "total_presidencial": 5547}, {"posicao": 53, "municipio": "PORTO MURTINHO", "temperatura": 16, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2596, "votos_bolsonaro": 2697, "votos_terceira_via": 202, "total_presidencial": 5495}, {"posicao": 54, "municipio": "PARANHOS", "temperatura": 15, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3419, "votos_bolsonaro": 2346, "votos_terceira_via": 289, "total_presidencial": 6054}, {"posicao": 55, "municipio": "DOIS IRMÃOS DO BURITI", "temperatura": 13, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3853, "votos_bolsonaro": 1963, "votos_terceira_via": 387, "total_presidencial": 6203}, {"posicao": 56, "municipio": "BODOQUENA", "temperatura": 12, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2343, "votos_bolsonaro": 2289, "votos_terceira_via": 368, "total_presidencial": 5000}, {"posicao": 57, "municipio": "LAGUNA CARAPÃ", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1668, "votos_bolsonaro": 2393, "votos_terceira_via": 234, "total_presidencial": 4295}, {"posicao": 58, "municipio": "INOCÊNCIA", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1794, "votos_bolsonaro": 2293, "votos_terceira_via": 367, "total_presidencial": 4454}, {"posicao": 59, "municipio": "BANDEIRANTES", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2072, "votos_bolsonaro": 2223, "votos_terceira_via": 377, "total_presidencial": 4672}, {"posicao": 60, "municipio": "DOURADINA", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1553, "votos_bolsonaro": 2222, "votos_terceira_via": 209, "total_presidencial": 3984}, {"posicao": 61, "municipio": "PEDRO GOMES", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2002, "votos_bolsonaro": 2063, "votos_terceira_via": 220, "total_presidencial": 4285}, {"posicao": 62, "municipio": "PARAÍSO DAS ÁGUAS", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 888, "votos_bolsonaro": 1905, "votos_terceira_via": 192, "total_presidencial": 2985}, {"posicao": 63, "municipio": "ANAURILÂNDIA", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2320, "votos_bolsonaro": 1897, "votos_terceira_via": 356, "total_presidencial": 4573}, {"posicao": 64, "municipio": "SELVÍRIA", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2835, "votos_bolsonaro": 1842, "votos_terceira_via": 291, "total_presidencial": 4968}, {"posicao": 65, "municipio": "JUTI", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2084, "votos_bolsonaro": 1793, "votos_terceira_via": 166, "total_presidencial": 4043}, {"posicao": 66, "municipio": "JARAGUARI", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1889, "votos_bolsonaro": 1771, "votos_terceira_via": 322, "total_presidencial": 3982}, {"posicao": 67, "municipio": "CARACOL", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1550, "votos_bolsonaro": 1771, "votos_terceira_via": 138, "total_presidencial": 3459}, {"posicao": 68, "municipio": "SANTA RITA DO PARDO", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1613, "votos_bolsonaro": 1721, "votos_terceira_via": 306, "total_presidencial": 3640}, {"posicao": 69, "municipio": "VICENTINA", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 2528, "votos_bolsonaro": 1632, "votos_terceira_via": 410, "total_presidencial": 4570}, {"posicao": 70, "municipio": "ROCHEDO", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1399, "votos_bolsonaro": 1603, "votos_terceira_via": 307, "total_presidencial": 3309}, {"posicao": 71, "municipio": "JATEÍ", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1537, "votos_bolsonaro": 1527, "votos_terceira_via": 254, "total_presidencial": 3318}, {"posicao": 72, "municipio": "TACURU", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3034, "votos_bolsonaro": 1474, "votos_terceira_via": 241, "total_presidencial": 4749}, {"posicao": 73, "municipio": "RIO NEGRO", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1338, "votos_bolsonaro": 1399, "votos_terceira_via": 231, "total_presidencial": 2968}, {"posicao": 74, "municipio": "CORGUINHO", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1352, "votos_bolsonaro": 1384, "votos_terceira_via": 246, "total_presidencial": 2982}, {"posicao": 75, "municipio": "NOVO HORIZONTE DO SUL", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1431, "votos_bolsonaro": 1275, "votos_terceira_via": 196, "total_presidencial": 2902}, {"posicao": 76, "municipio": "JAPORÃ", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 3049, "votos_bolsonaro": 1169, "votos_terceira_via": 139, "total_presidencial": 4357}, {"posicao": 77, "municipio": "TAQUARUSSU", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1516, "votos_bolsonaro": 1131, "votos_terceira_via": 109, "total_presidencial": 2756}, {"posicao": 78, "municipio": "ALCINÓPOLIS", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 1306, "votos_bolsonaro": 1123, "votos_terceira_via": 201, "total_presidencial": 2630}, {"posicao": 79, "municipio": "FIGUEIRÃO", "temperatura": 0, "valor_unitario": 960, "municipio_grande_preco": false, "votos_lula": 876, "votos_bolsonaro": 884, "votos_terceira_via": 164, "total_presidencial": 1924}];
+        const whatsappDestino = "5512992300818";
+
+        function formatarNumeroBR(valor) {
+          return Math.round(valor || 0).toLocaleString("pt-BR");
+        }
+
+        function formatarBRL(valor) {
+          return valor.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+            maximumFractionDigits: 0
+          });
+        }
+
+        function calcularDesconto(selecionados) {
+          const qtd = selecionados.length;
+
+          if (qtd <= 1) {
+            return 0;
+          }
+
+          const qtdGrandes = selecionados.filter(item => item.municipio_grande_preco).length;
+          const qtdPequenos = qtd - qtdGrandes;
+
+          let desconto = 0;
+
+          // Dois ou mais municípios grandes: começa em 5%
+          if (qtdGrandes >= 2) {
+            desconto = 0.05;
+
+            if (qtd > 2) {
+              desconto += (qtd - 2) * 0.01;
+            }
+          }
+
+          // Um grande e pelo menos um pequeno: começa em 2%
+          else if (qtdGrandes >= 1 && qtdPequenos >= 1) {
+            desconto = 0.02;
+
+            if (qtd > 2) {
+              desconto += (qtd - 2) * 0.01;
+            }
+          }
+
+          // Só municípios pequenos
+          else {
+            desconto = 0.02;
+
+            if (qtd > 2) {
+              desconto += (qtd - 2) * 0.005;
+            }
+          }
+
+          desconto = Math.min(desconto, 0.20);
+
+          return desconto;
+        }
+
+        function calcularTaxaEntrada(qtd) {
+          if (qtd <= 0) {
+            return 0;
+          }
+
+          if (qtd <= 2) {
+            return 2000;
+          }
+
+          if (qtd <= 4) {
+            return 1800;
+          }
+
+          if (qtd <= 7) {
+            return 1500;
+          }
+
+          if (qtd <= 14) {
+            return 1300;
+          }
+
+          if (qtd <= 19) {
+            return 1000;
+          }
+
+          return 700;
+        }
+
+        function obterSelecionados() {
+          const checks = document.querySelectorAll(".municipioCheck");
+          let selecionados = [];
+
+          checks.forEach(check => {
+            const municipio = check.dataset.municipio;
+            const linha = check.closest("tr");
+
+            if (check.checked) {
+              linha.classList.add("selected");
+              const item = municipiosData.find(d => d.municipio === municipio);
+              if (item) selecionados.push(item);
+            } else {
+              linha.classList.remove("selected");
+            }
+          });
+
+          return selecionados;
+        }
+
+        function calcularResumoFinanceiro(selecionados) {
+          const qtd = selecionados.length;
+
+          const valorBrutoMunicipios = selecionados.reduce((acc, item) => acc + item.valor_unitario, 0);
+          const percentualDesconto = calcularDesconto(selecionados);
+          const economia = valorBrutoMunicipios * percentualDesconto;
+          const valorMunicipiosComDesconto = valorBrutoMunicipios - economia;
+          const taxaEntrada = calcularTaxaEntrada(qtd);
+          const valorFinal = valorMunicipiosComDesconto + taxaEntrada;
+
+          return {
+            valorBrutoMunicipios,
+            percentualDesconto,
+            economia,
+            valorMunicipiosComDesconto,
+            taxaEntrada,
+            valorFinal
+          };
+        }
+
+        function atualizarResumo() {
+          const selecionados = obterSelecionados();
+          const qtd = selecionados.length;
+
+          const somaLula = selecionados.reduce((acc, item) => acc + item.votos_lula, 0);
+          const somaBolsonaro = selecionados.reduce((acc, item) => acc + item.votos_bolsonaro, 0);
+          const somaTerceiraVia = selecionados.reduce((acc, item) => acc + item.votos_terceira_via, 0);
+
+          const resumo = calcularResumoFinanceiro(selecionados);
+
+          document.getElementById("municipiosSelecionados").textContent = formatarNumeroBR(qtd);
+          document.getElementById("somaLula").textContent = formatarNumeroBR(somaLula);
+          document.getElementById("somaBolsonaro").textContent = formatarNumeroBR(somaBolsonaro);
+          document.getElementById("somaTerceiraVia").textContent = formatarNumeroBR(somaTerceiraVia);
+
+          document.getElementById("valorEstimado").textContent = formatarBRL(resumo.valorFinal);
+
+          const entradaBox = document.getElementById("entradaBox");
+          const economiaBox = document.getElementById("economiaBox");
+
+          if (qtd === 0) {
+            document.getElementById("valorDetalhe").textContent =
+              "Selecione os municípios para calcular uma estimativa.";
+
+            entradaBox.style.display = "none";
+            entradaBox.textContent = "Entrada: R$ 0";
+
+            economiaBox.style.display = "none";
+            economiaBox.textContent = "Economia: R$ 0";
+          } else {
+            document.getElementById("valorDetalhe").textContent =
+              `Municípios: ${formatarBRL(resumo.valorMunicipiosComDesconto)} | Valor final estimado.`;
+
+            entradaBox.style.display = "block";
+            entradaBox.textContent = `Entrada: ${formatarBRL(resumo.taxaEntrada)}`;
+
+            if (resumo.economia > 0) {
+              economiaBox.style.display = "block";
+              economiaBox.textContent = `Economia: ${formatarBRL(resumo.economia)}`;
+            } else {
+              economiaBox.style.display = "none";
+              economiaBox.textContent = "Economia: R$ 0";
+            }
+          }
+
+          atualizarListaSelecionados(selecionados);
+        }
+
+        function atualizarListaSelecionados(selecionados) {
+          const container = document.getElementById("listaSelecionados");
+          container.innerHTML = "";
+
+          if (selecionados.length === 0) {
+            container.innerHTML = `<span class="emptyState">Nenhum município selecionado ainda.</span>`;
+            return;
+          }
+
+          selecionados.forEach(item => {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = `${item.municipio} · ${formatarBRL(item.valor_unitario)}`;
+            container.appendChild(chip);
+          });
+        }
+
+        function filtrarTabela() {
+          const termo = document.getElementById("buscaMunicipio").value.trim().toUpperCase();
+          const linhas = document.querySelectorAll("#corpoTabela tr");
+
+          linhas.forEach(linha => {
+            const municipio = linha.dataset.municipio || "";
+            if (municipio.includes(termo)) {
+              linha.style.display = "";
+            } else {
+              linha.style.display = "none";
+            }
+          });
+        }
+
+        function montarMensagemWhatsApp() {
+          const selecionados = obterSelecionados();
+          const qtd = selecionados.length;
+
+          if (qtd === 0) {
+            alert("Selecione ao menos um município antes de enviar para o WhatsApp.");
+            return null;
+          }
+
+          const resumo = calcularResumoFinanceiro(selecionados);
+
+          const somaLula = selecionados.reduce((acc, item) => acc + item.votos_lula, 0);
+          const somaBolsonaro = selecionados.reduce((acc, item) => acc + item.votos_bolsonaro, 0);
+          const somaTerceiraVia = selecionados.reduce((acc, item) => acc + item.votos_terceira_via, 0);
+
+          let linhas = [];
+
+          linhas.push("Olá! Segue a seleção de municípios feita no cardápio da Quadrify:");
+          linhas.push("");
+          linhas.push(`Municípios selecionados: ${qtd}`);
+          linhas.push("");
+
+          selecionados.forEach((item, index) => {
+            linhas.push(
+              `${index + 1}. ${item.municipio} — Valor unitário: ${formatarBRL(item.valor_unitario)} — Temperatura: ${item.temperatura}°C`
+            );
+          });
+
+          linhas.push("");
+          linhas.push(`Subtotal dos municípios: ${formatarBRL(resumo.valorBrutoMunicipios)}`);
+
+          if (resumo.economia > 0) {
+            linhas.push(`Economia: ${formatarBRL(resumo.economia)}`);
+            linhas.push(`Municípios com desconto: ${formatarBRL(resumo.valorMunicipiosComDesconto)}`);
+          }
+
+          linhas.push(`Entrada: ${formatarBRL(resumo.taxaEntrada)}`);
+          linhas.push(`Valor final estimado: ${formatarBRL(resumo.valorFinal)}`);
+          linhas.push("");
+          linhas.push(`Soma Lula: ${formatarNumeroBR(somaLula)}`);
+          linhas.push(`Soma Bolsonaro: ${formatarNumeroBR(somaBolsonaro)}`);
+          linhas.push(`Soma Terceira Via: ${formatarNumeroBR(somaTerceiraVia)}`);
+
+          return linhas.join("\n");
+        }
+
+        function enviarWhatsApp() {
+          const mensagem = montarMensagemWhatsApp();
+
+          if (!mensagem) return;
+
+          const url = `https://wa.me/${whatsappDestino}?text=${encodeURIComponent(mensagem)}`;
+          window.open(url, "_blank");
+        }
+
+        document.querySelectorAll(".municipioCheck").forEach(check => {
+          check.addEventListener("change", atualizarResumo);
+        });
+
+        document.querySelectorAll("#corpoTabela tr").forEach(linha => {
+          linha.addEventListener("click", function(e) {
+            if (e.target.tagName.toLowerCase() === "input") return;
+
+            const check = linha.querySelector(".municipioCheck");
+            check.checked = !check.checked;
+            atualizarResumo();
+          });
+        });
+
+        document.getElementById("buscaMunicipio").addEventListener("input", filtrarTabela);
+
+        document.getElementById("limparSelecao").addEventListener("click", function() {
+          document.querySelectorAll(".municipioCheck").forEach(check => {
+            check.checked = false;
+          });
+          atualizarResumo();
+        });
+
+        document.getElementById("selecionarTodos").addEventListener("click", function() {
+          document.querySelectorAll(".municipioCheck").forEach(check => {
+            const linha = check.closest("tr");
+            if (linha.style.display !== "none") {
+              check.checked = true;
+            }
+          });
+          atualizarResumo();
+        });
+
+        document.getElementById("enviarWhatsApp").addEventListener("click", enviarWhatsApp);
+
+        atualizarResumo();
+      </script>
+
+    </body>
+    </html>
+    
